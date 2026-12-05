@@ -1,0 +1,90 @@
+{"visit_id": "V0002", "n_problem_blocks": 3, "predictions": [{"code": "G60.9", "score": 0.964, "evidence": "EMG מראה נוירופתיה היקפית"}, {"code": "M47.812", "score": 0.964, "evidence": "כאבי צוואר כרוניים ונוקשות בתנועות"}, {"code": "I70.213", "score": 0.964, "evidence": "כאב בשוקיים לאחר הליכה קבועה שחולף בעצירה"}, {"code": "G62.9", "score": 0.5081, "evidence": "EMG מראה נוירופתיה היקפית"}]}
+{"visit_id": "V0021", "n_problem_blocks": 2, "predictions": [{"code": "H20.9", "score": 0.9241, "evidence": "כאב עין ורגישות לאור עם אודם פרילימבלי"}]}
+{"visit_id": "V0028", "n_problem_blocks": 2, "predictions": [{"code": "J41.0", "score": 0.964, "evidence": "שיעול ליחתי יומי במשך חודשים בשנים עוקבות"}]}
+{"visit_id": "V0031", "n_problem_blocks": 2, "predictions": [{"code": "M25.571", "score": 0.9583, "evidence": "כאב בקרסול ימין"}, {"code": "E87.20", "score": 0.964, "evidence": "נשימה עמוקה וטכיפנאה עם הפרעה בחומציות הדם"}]}
+{"visit_id": "V0040", "n_problem_blocks": 2, "predictions": [{"code": "D55.9", "score": 0.964, "evidence": "אירועי המוליזה חוזרים אחרי חשיפות מסוימות"}]}
+{"visit_id": "V0042", "n_problem_blocks": 1, "predictions": [{"code": "G06.2", "score": 0.1216, "evidence": "מורסה עורית באתר לא מסווג"}]}
+{"visit_id": "V0063", "n_problem_blocks": 2, "predictions": [{"code": "H01.001", "score": 0.964, "evidence": "צריבה וקשקשת בריסים של עפעף ימני עליון"}]}
+{"visit_id": "V0066", "n_problem_blocks": 1, "predictions": [{"code": "B37.7", "score": 0.0888, "evidence": "קנדידיאזיס בפה"}]}
+{"visit_id": "V0068", "n_problem_blocks": 2, "predictions": [{"code": "N83.202", "score": 0.8472, "evidence": "לחץ לסירוגין בבטן תחתונה משמאל"}, {"code": "D75.1", "score": 0.964, "evidence": "רמות המוגלובין והמטוקריט גבוהות בעישון ממושך"}]}
+{"visit_id": "V0074", "n_problem_blocks": 2, "predictions": [{"code": "G47.33", "score": 0.964, "evidence": "נחירות עם הפסקות נשימה נצפות וישנוניות בוקר"}]}
+{"visit_id": "V0076", "n_problem_blocks": 2, "predictions": [{"code": "E87.0", "score": 0.964, "evidence": "נתרן 155 mmol/L"}]}
+{"visit_id": "V0081", "n_problem_blocks": 1, "predictions": [{"code": "M25.511", "score": 0.1045, "evidence": "אזור רדום ביד לאחר מאמץ וללא אבחנה מוכחת"}]}
+{"visit_id": "V0094", "n_problem_blocks": 3, "predictions": [{"code": "E23.0", "score": 0.964, "evidence": "עייפות קיצונית עם חסר במספר צירים הורמונליים"}, {"code": "I42.0", "score": 0.9224, "evidence": "ירידה בתפקוד הסיסטולי והרחבת חדר שמאל ללא מחלת מסתם מסבירה"}]}
+{"visit_id": "V0097", "n_problem_blocks": 1, "predictions": [{"code": "R43.8", "score": 0.0744, "evidence": "טעם מתכתי בפה לאחר טיפול חדש"}]}
+{"visit_id": "V0102", "n_problem_blocks": 2, "predictions": [{"code": "J33.8", "score": 0.1108, "evidence": "רגישות מעל סינוס מקסילרי"}]}
+{"visit_id": "V0113", "n_problem_blocks": 1, "predictions": [{"code": "S67.01XS", "score": 0.1739, "evidence": "נימול בלילה באגודל, באצבע ובאמה של יד ימין"}]}
+{"visit_id": "V0121", "n_problem_blocks": 1, "predictions": [{"code": "R10.85", "score": 0.087, "evidence": "תפרחת מפושטת מספר ימים אחרי התחלת טיפול חדש"}]}
+{"visit_id": "V0123", "n_problem_blocks": 3, "predictions": [{"code": "D62", "score": 0.9204, "evidence": "חולשה וסחרחורת לאחר איבוד דם משמעותי"}]}
+{"visit_id": "V0127", "n_problem_blocks": 1, "predictions": [{"code": "S00.05XD", "score": 0.1784, "evidence": "חתך שטחי בקרקפת לאחר פגיעה בחפץ חד"}]}
+{"visit_id": "V0132", "n_problem_blocks": 1, "predictions": [{"code": "Y93.81", "score": 0.0981, "evidence": "תחושת יציאת כתף ימין בפעילות ספורט"}]}
+{"visit_id": "V0143", "n_problem_blocks": 2, "predictions": [{"code": "A04.71", "score": 0.1958, "evidence": "אנטרוקוליטיס מ-Clostridioides difficile"}]}
+{"visit_id": "V0146", "n_problem_blocks": 1, "predictions": [{"code": "R63.4", "score": 0.1252, "evidence": "ירידה במשקל ושובע מוקדם עם אנמיה"}]}
+{"visit_id": "V0147", "n_problem_blocks": 2, "predictions": [{"code": "D62", "score": 0.9204, "evidence": "חולשה וסחרחורת לאחר איבוד דם משמעותי"}]}
+{"visit_id": "V0156", "n_problem_blocks": 1, "predictions": [{"code": "J09.X2", "score": 0.4754, "evidence": "שפעת מנגיף שפעת עונתי מזוהה עם תסמינים נשימתיים"}]}
+{"visit_id": "V0160", "n_problem_blocks": 2, "predictions": [{"code": "D51.9", "score": 0.964, "evidence": "B12 נמוך וההמוגלובין ירוד"}, {"code": "D66", "score": 0.964, "evidence": "פקטור VIII נמוך"}]}
+{"visit_id": "V0161", "n_problem_blocks": 3, "predictions": [{"code": "I12.9", "score": 0.9496, "evidence": "מטופל עם יתר לחץ דם כרוני ומחלת כליות כרונית מתועדת"}, {"code": "E06.3", "score": 0.9241, "evidence": "תת פעילות מתפתחת ורגישות קלה בצוואר"}]}
+{"visit_id": "V0169", "n_problem_blocks": 1, "predictions": [{"code": "I63.9", "score": 0.1712, "evidence": "חולשה ביד ודיבור משובש שנעלמו תוך דקות"}]}
+{"visit_id": "V0192", "n_problem_blocks": 1, "predictions": [{"code": "M25.551", "score": 0.1852, "evidence": "אחרי אירוע איסכמי ישן מגיע למעקב, כעת ללא חסר"}]}
+{"visit_id": "V0198", "n_problem_blocks": 1, "predictions": [{"code": "Z39.2", "score": 0.0737, "evidence": "בדיקה לשם סקר ולא לבירור ממצא"}]}
+{"visit_id": "V0200", "n_problem_blocks": 2, "predictions": [{"code": "I51.7", "score": 0.964, "evidence": "צל לב מוגדל בבדיקת חזה ובירור נוסף"}]}
+{"visit_id": "V0202", "n_problem_blocks": 2, "predictions": [{"code": "J31.2", "score": 0.9453, "evidence": "פרינגיטיס כרונית"}, {"code": "H61.21", "score": 0.964, "evidence": "ירידה פתאומית בשמיעה באוזן ימין ללא כאב"}]}
+{"visit_id": "V0206", "n_problem_blocks": 2, "predictions": [{"code": "E11.22", "score": 0.95, "evidence": "סוכרת סוג 2 עם מחלת כליות סוכרתית"}]}
+{"visit_id": "V0223", "n_problem_blocks": 2, "predictions": [{"code": "N95.1", "score": 0.964, "evidence": "שינוי בדפוסי הווסת בגיל המעבר"}]}
+{"visit_id": "V0231", "n_problem_blocks": 2, "predictions": [{"code": "Q05.9", "score": 0.8493, "evidence": "ממצא מולד בגב התחתון עם חסר נוירולוגי"}]}
+{"visit_id": "V0235", "n_problem_blocks": 2, "predictions": [{"code": "R05.9", "score": 0.1263, "evidence": "שיעול וחום לאחר אירוע השתנקות בזמן אכילה"}]}
+{"visit_id": "V0243", "n_problem_blocks": 3, "predictions": [{"code": "G62.9", "score": 0.964, "evidence": "עקצוץ בכפות רגליים וסימני פגיעה תחושתית"}, {"code": "G61.0", "score": 0.8592, "evidence": "חולשה העולה מהרגליים לאחר זיהום נשימתי"}, {"code": "M75.41", "score": 0.964, "evidence": "כאב בקשת תנועה בין 70 ל-120 מעלות"}, {"code": "M25.511", "score": 0.4798, "evidence": "Neer חיובי בכתף ימין"}]}
+{"visit_id": "V0246", "n_problem_blocks": 2, "predictions": [{"code": "D57.1", "score": 0.964, "evidence": "מחלה המטולוגית תורשתית ידועה במעקב"}, {"code": "E11.9", "score": 0.964, "evidence": "מעקב בשל ערכי סוכר גבוהים וקושי בהתאמת תזונה"}]}
+{"visit_id": "V0255", "n_problem_blocks": 1, "predictions": [{"code": "I11.0", "score": 0.0939, "evidence": "מחלת לב יתר לחץ דמית ללא אי ספיקת לב"}]}
+{"visit_id": "V0262", "n_problem_blocks": 1, "predictions": []}
+{"visit_id": "V0273", "n_problem_blocks": 2, "predictions": [{"code": "D55.9", "score": 0.964, "evidence": "אירועי המוליזה חוזרים אחרי חשיפות מסוימות"}]}
+{"visit_id": "V0281", "n_problem_blocks": 2, "predictions": [{"code": "M23.203", "score": 0.9506, "evidence": "MRI עם קרע מניסקוס ישן"}]}
+{"visit_id": "V0282", "n_problem_blocks": 1, "predictions": [{"code": "F25.9", "score": 0.2184, "evidence": "מצוקה נפשית משמעותית בבירור ללא אבחנה מלאה"}]}
+{"visit_id": "V0283", "n_problem_blocks": 1, "predictions": [{"code": "A05", "score": 0.1081, "evidence": "הרעלת מזון חיידקית לא מסווגת"}]}
+{"visit_id": "V0297", "n_problem_blocks": 3, "predictions": [{"code": "M65.4", "score": 0.964, "evidence": "כאב בצד הרדיאלי של שורש כף היד בעת הרמת תינוק"}, {"code": "F40.240", "score": 0.9241, "evidence": "פחד עז ממעליות ומחללים סגורים"}]}
+{"visit_id": "V0307", "n_problem_blocks": 1, "predictions": [{"code": "D53.9", "score": 0.9238, "evidence": "חולשה בחולה עם תזונה מוגבלת ומדדי דם חריגים"}]}
+{"visit_id": "V0308", "n_problem_blocks": 3, "predictions": [{"code": "N63.11", "score": 0.964, "evidence": "גוש חדש ברביע העליון-חיצוני של שד ימין"}, {"code": "E15", "score": 0.964, "evidence": "אובדן הכרה עם רמת סוכר נמוכה במטופל ללא סוכרת"}]}
+{"visit_id": "V0319", "n_problem_blocks": 1, "predictions": [{"code": "A15.0", "score": 0.8621, "evidence": "שיעול ממושך עם הזעות לילה וירידה במשקל"}]}
+{"visit_id": "V0322", "n_problem_blocks": 1, "predictions": [{"code": "H83.09", "score": 0.1936, "evidence": "התקפי סחרחורת סיבובית קצרים בהתהפכות במיטה"}]}
+{"visit_id": "V0324", "n_problem_blocks": 2, "predictions": [{"code": "M32.9", "score": 0.964, "evidence": "פריחה המוחמרת בשמש וכאבי מפרקים עם עייפות"}, {"code": "M75.102", "score": 0.4262, "evidence": "אולטרסאונד עם קרע בגיד השרוול"}]}
+{"visit_id": "V0333", "n_problem_blocks": 1, "predictions": [{"code": "H53.131", "score": 0.1113, "evidence": "אובדן ראייה פתאומי וללא כאב בעין ימין"}]}
+{"visit_id": "V0342", "n_problem_blocks": 2, "predictions": [{"code": "J33.9", "score": 0.9502, "evidence": "ירידה בחוש הריח וחסימה אפית ממושכת"}]}
+{"visit_id": "V0351", "n_problem_blocks": 2, "predictions": [{"code": "J34.2", "score": 0.9409, "evidence": "סטיית מחיצת האף"}, {"code": "E10.65", "score": 0.964, "evidence": "סוכרת סוג 1 עם היפרגליקמיה"}]}
+{"visit_id": "V0353", "n_problem_blocks": 1, "predictions": [{"code": "R21", "score": 0.0924, "evidence": "פריחה בכיוון קווי העור"}]}
+{"visit_id": "V0362", "n_problem_blocks": 2, "predictions": [{"code": "E11.319", "score": 0.964, "evidence": "שינויים ברשתית בבדיקת סקר לסוכרת"}]}
+{"visit_id": "V0363", "n_problem_blocks": 1, "predictions": [{"code": "R43.0", "score": 0.2746, "evidence": "אנוסמיה"}]}
+{"visit_id": "V0367", "n_problem_blocks": 1, "predictions": [{"code": "L91.0", "score": 0.964, "evidence": "צלקת מורמת ומגרדת לאחר ניתוח"}]}
+{"visit_id": "V0378", "n_problem_blocks": 1, "predictions": [{"code": "H54.2", "score": 0.0835, "evidence": "מדידת צילינדר משמעותית בשתי עיניים"}]}
+{"visit_id": "V0393", "n_problem_blocks": 2, "predictions": [{"code": "L29.9", "score": 0.9241, "evidence": "גרד מפושט ללא פריחה ראשונית"}, {"code": "L50.0", "score": 0.964, "evidence": "נגעים מורמים וחולפים לאחר חשיפה למזון חדש"}]}
+{"visit_id": "V0399", "n_problem_blocks": 2, "predictions": [{"code": "K58.1", "score": 0.8441, "evidence": "נפיחות וכאבי בטן המוקלים לאחר יציאה קשה"}]}
+{"visit_id": "V0400", "n_problem_blocks": 3, "predictions": [{"code": "H52.13", "score": 0.964, "evidence": "קושי בראייה למרחק ללא משקפיים"}]}
+{"visit_id": "V0401", "n_problem_blocks": 1, "predictions": [{"code": "I82.401", "score": 0.1258, "evidence": "וריד שטחי רגיש ואדמומי בשוק שמאל"}]}
+{"visit_id": "V0407", "n_problem_blocks": 2, "predictions": [{"code": "G43.109", "score": 0.964, "evidence": "הבזקי אור בשדה הראייה לפני כאב פועם"}]}
+{"visit_id": "V0424", "n_problem_blocks": 2, "predictions": [{"code": "E53.8", "score": 0.964, "evidence": "נימול ועייפות לאחר תזונה מצומצמת"}]}
+{"visit_id": "V0429", "n_problem_blocks": 3, "predictions": [{"code": "B35.1", "score": 0.964, "evidence": "ציפורן רגל מעובה ומתפוררת לאורך חודשים"}, {"code": "H93.12", "score": 0.964, "evidence": "רעש גבוה פנימי באוזן שמאל לאחר הופעה פתאומית"}]}
+{"visit_id": "V0431", "n_problem_blocks": 2, "predictions": [{"code": "M22.2X1", "score": 0.9241, "evidence": "כאב קדמי סביב הפיקה בריצה ובישיבה ממושכת"}, {"code": "G61.0", "score": 0.8592, "evidence": "חולשה העולה מהרגליים לאחר זיהום נשימתי"}]}
+{"visit_id": "V0434", "n_problem_blocks": 2, "predictions": [{"code": "K70.10", "score": 0.964, "evidence": "כאבי בטן ימניים ועייפות על רקע שתיית אלכוהול ממושכת"}]}
+{"visit_id": "V0443", "n_problem_blocks": 2, "predictions": [{"code": "M25.9", "score": 0.1363, "evidence": "הקאות ושלשול לאחר ארוחה משותפת"}]}
+{"visit_id": "V0447", "n_problem_blocks": 1, "predictions": [{"code": "D64.9", "score": 0.4032, "evidence": "המוגלובין נמוך ופריטין 6"}]}
+{"visit_id": "V0451", "n_problem_blocks": 3, "predictions": [{"code": "B02.9", "score": 0.964, "evidence": "כאב שורף ולאחריו שלפוחיות בפיזור דרמטומלי חד צדדי"}, {"code": "E04.1", "score": 0.964, "evidence": "ממצא מקרי של גוש קטן בקדמת הצוואר"}]}
+{"visit_id": "V0466", "n_problem_blocks": 1, "predictions": [{"code": "G44.52", "score": 0.0562, "evidence": "כאב ראש חדש ללא דפוס מיגרנוטי ברור"}]}
+{"visit_id": "V0474", "n_problem_blocks": 1, "predictions": [{"code": "Z00.129", "score": 0.1291, "evidence": "בדיקת התפתחות שגרתית בילד בריא"}]}
+{"visit_id": "V0490", "n_problem_blocks": 1, "predictions": [{"code": "S36.430S", "score": 0.122, "evidence": "כיב בתריסריון באנדוסקופיה"}]}
+{"visit_id": "V0496", "n_problem_blocks": 2, "predictions": [{"code": "L85.3", "score": 0.9509, "evidence": "יובש עור"}]}
+{"visit_id": "V0498", "n_problem_blocks": 3, "predictions": [{"code": "M35.3", "score": 0.9241, "evidence": "כאב ונוקשות בכתפיים ובאגן בשעות הבוקר"}, {"code": "L40.0", "score": 0.9033, "evidence": "פלאקים אדומים עם קשקשת כסופה במרפקים ובברכיים"}, {"code": "M11.20", "score": 0.9241, "evidence": "התקף דלקתי בברך בגיל מבוגר"}]}
+{"visit_id": "V0512", "n_problem_blocks": 2, "predictions": [{"code": "E78.1", "score": 0.964, "evidence": "עלייה בטריגליצרידים לאחר שינוי תזונתי"}, {"code": "L28.0", "score": 0.964, "evidence": "רובד מעובה ומגרד בעור לאחר שפשוף חוזר"}]}
+{"visit_id": "V0515", "n_problem_blocks": 1, "predictions": [{"code": "R09.02", "score": 0.1756, "evidence": "אי ספיקה נשימתית חריפה עם היפוקסמיה"}]}
+{"visit_id": "V0526", "n_problem_blocks": 1, "predictions": [{"code": "R49.9", "score": 0.105, "evidence": "שינוי בקול אחרי מאמץ קולי ממושך"}]}
+{"visit_id": "V0528", "n_problem_blocks": 2, "predictions": [{"code": "G40.909", "score": 0.8472, "evidence": "אירועי אובדן הכרה חוזרים עם תנועות טוניות קלוניות"}]}
+{"visit_id": "V0529", "n_problem_blocks": 2, "predictions": [{"code": "N39.41", "score": 0.9265, "evidence": "דליפת שתן לפני ההגעה לשירותים בזמן דחיפות"}, {"code": "I49.3", "score": 0.9007, "evidence": "תחושת החסרת פעימה ללא התעלפות"}]}
+{"visit_id": "V0535", "n_problem_blocks": 1, "predictions": [{"code": "S46.011A", "score": 0.2029, "evidence": "כאב בצד החיצוני של מרפק ימין בזמן אחיזה"}]}
+{"visit_id": "V0543", "n_problem_blocks": 2, "predictions": [{"code": "J20.9", "score": 0.1587, "evidence": "חום ושיעול ליחתי עם כאב פלאוריטי"}]}
+{"visit_id": "V0562", "n_problem_blocks": 3, "predictions": [{"code": "E53.8", "score": 0.964, "evidence": "נימול ועייפות לאחר תזונה מצומצמת"}, {"code": "I47.1", "score": 0.8349, "evidence": "טכיקרדיה על-חדרית"}]}
+{"visit_id": "V0566", "n_problem_blocks": 2, "predictions": [{"code": "D68.9", "score": 0.964, "evidence": "שטפי דם חוזרים ובדיקות קרישה חריגות"}]}
+{"visit_id": "V0567", "n_problem_blocks": 2, "predictions": [{"code": "M21.41", "score": 0.929, "evidence": "כאבי קשת כף רגל ימין בהליכה ממושכת"}, {"code": "M17.11", "score": 0.964, "evidence": "כאב מכני בברך ימין בעיקר בירידה במדרגות"}]}
+{"visit_id": "V0573", "n_problem_blocks": 1, "predictions": [{"code": "M17.12", "score": 0.4561, "evidence": "נוקשות וכאב קל בברך שמאל בעמידה"}]}
+{"visit_id": "V0577", "n_problem_blocks": 1, "predictions": [{"code": "R71.0", "score": 0.0757, "evidence": "פריטין 8 ללא ירידה ברורה בהמוגלובין"}]}
+{"visit_id": "V0584", "n_problem_blocks": 3, "predictions": [{"code": "L43.9", "score": 0.9241, "evidence": "פפולות סגולות מגרדות בשורשי כפות הידיים"}, {"code": "A49.02", "score": 0.944, "evidence": "בתרבית צמח MRSA"}, {"code": "E06.3", "score": 0.8055, "evidence": "תת פעילות מתפתחת ורגישות קלה בצוואר"}]}
+{"visit_id": "V0592", "n_problem_blocks": 1, "predictions": [{"code": "Z16.24", "score": 0.1804, "evidence": "שלשול מימי מרובה לאחר אנטיביוטיקה"}]}
+{"visit_id": "V0595", "n_problem_blocks": 2, "predictions": [{"code": "L25.9", "score": 0.964, "evidence": "פריחה אחרי חשיפה לחומר חדש, טרם סווג המנגנון"}]}
+{"visit_id": "V0597", "n_problem_blocks": 1, "predictions": [{"code": "Q65.9", "score": 0.2524, "evidence": "עיוות מולד אחר של הירך"}]}

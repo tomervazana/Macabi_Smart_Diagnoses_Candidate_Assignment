@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinicalnote2diagnoses"
+version = "0.1.0"
+description = "Hebrew clinical visit note -> ICD-10-CM diagnosis suggestions"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+c2d = ["nlp/*.json", "evaluation/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

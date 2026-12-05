@@ -1,0 +1,9 @@
+.venv/
+.idea/
+.git/
+.tmp/
+data/raw/
+__pycache__/
+*.pyc
+reports/*.jsonl
+predictions*.jsonl

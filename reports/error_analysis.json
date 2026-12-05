@@ -1,0 +1,64 @@
+{
+ "split": "test",
+ "n_blocks": 156,
+ "counts": {
+  "correct": 83,
+  "wrong_category": 71,
+  "same_category_wrong_code": 1,
+  "too_general": 1
+ },
+ "share": {
+  "correct": 0.5321,
+  "wrong_category": 0.4551,
+  "same_category_wrong_code": 0.0064,
+  "too_general": 0.0064
+ },
+ "examples": {
+  "wrong_category": [
+   {
+    "visit_id": "V0033",
+    "block": "צריבה ודחיפות בהשתנה ללא חום לויקוציטים בבדיקת שתן ללא סימני פיאלונפריטיס",
+    "gold": "N30.00",
+    "predicted": "N10",
+    "predicted_term": "חומ גבוה וכאב מותני עמ צריבה בהשתנה רגישות במותנ ובשתנ ניטריטימ ולויקוציטימ",
+    "gold_in_top5": false
+   },
+   {
+    "visit_id": "V0035",
+    "block": "ירידה בהנאה, אנרגיה וריכוז לאורך מספר שבועות שינה מופרעת ותפקוד ירוד אפיזודה דיכאונית מג'ורית יחידה בדרגה בינונית",
+    "gold": "F32.1",
+    "predicted": "F33.1",
+    "predicted_term": "אפיזודות חוזרות של מצב רוח ירוד עמ הפוגות פגיעה בתפקוד ובתיאבונ דיכאונ מג'ורי חוזר בדרגה בינונית",
+    "gold_in_top5": false
+   },
+   {
+    "visit_id": "V0035",
+    "block": "עיסוק מוגבר בתלונות גופניות למרות בירור נרחב מצוקה ותפקוד ירוד סביב התסמינים",
+    "gold": "F45.1",
+    "predicted": "R06.03",
+    "predicted_term": "מצוקה נשימתית חריפה",
+    "gold_in_top5": false
+   }
+  ],
+  "same_category_wrong_code": [
+   {
+    "visit_id": "V0106",
+    "block": "דליפת שתן בזמן צחוק, ריצה ושיעול אין תלונות דחיפות משמעותיות",
+    "gold": "N39.3",
+    "predicted": "N39.41",
+    "predicted_term": "דליפת שתנ לפני ההגעה לשירותימ בזמנ דחיפות ללא שיעול כטריגר עיקרי אי נקיטת שתנ מדחיפות",
+    "gold_in_top5": false
+   }
+  ],
+  "too_general": [
+   {
+    "visit_id": "V0500",
+    "block": "ספירת תאים לבנים גבוהה בבדיקת מעקב טרם התבררה סיבת העלייה",
+    "gold": "D72.829",
+    "predicted": "D72.82",
+    "predicted_term": "ספירת תאי דם לבנים גבוהה",
+    "gold_in_top5": true
+   }
+  ]
+ }
+}

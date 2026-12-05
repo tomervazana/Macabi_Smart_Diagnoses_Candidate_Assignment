@@ -1,0 +1,8 @@
+{
+ "w_terminology": 0.65,
+ "w_casebased": 1.0,
+ "w_dense": 0.6,
+ "cosine_weight": 0.65,
+ "emit_threshold": 0.5,
+ "secondary_threshold": 0.55
+}

@@ -1,0 +1,7 @@
+# Build-stage only: translating the ICD-10-CM terminology into Hebrew.
+# Install torch from the CPU index (see Dockerfile) to avoid CUDA wheels.
+-r requirements.txt
+torch==2.9.1
+transformers==5.26.0
+sentencepiece==0.2.3
+sacremoses==0.1.1

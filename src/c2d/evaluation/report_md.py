@@ -1,0 +1,256 @@
+"""Render reports/evaluation.json into EVALUATION.md.
+
+Generated so the tables cannot drift from the numbers; the commentary around them is
+written by hand in the template below.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from c2d import config
+
+ROWS = [
+    ("micro_f1", "micro F1"),
+    ("micro_precision", "micro precision"),
+    ("micro_recall", "micro recall"),
+    ("macro_f1", "macro F1"),
+    ("exact_set_match", "exact set match"),
+    ("primary_top1", "primary top-1"),
+    ("hierarchical_f1", "hierarchical F1"),
+    ("category_f1", "category F1"),
+    ("mrr", "MRR"),
+]
+
+
+def _table(header: list[str], rows: list[list[str]]) -> str:
+    out = ["| " + " | ".join(header) + " |", "|" + "|".join(["---"] * len(header)) + "|"]
+    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def _fmt(v) -> str:
+    if v is None:
+        return "–"
+    return f"{v:.3f}" if isinstance(v, float) else str(v)
+
+
+def render(report: dict) -> str:
+    test = report["test"]
+    refs = ["union", "majority", "strict"]
+
+    # headline: fused vs human ceiling, per reference
+    head_rows = []
+    for key, label in ROWS:
+        row = [label]
+        for ref in refs:
+            row.append(_fmt(test["fused"]["visit_level"][ref].get(key)))
+        row.append(_fmt(report["human_ceiling_test"]["majority"].get(key)))
+        head_rows.append(row)
+    headline = _table(
+        ["metric", "union", "majority", "strict", "human ceiling (majority)"], head_rows
+    )
+
+    # ablation at visit level, majority reference
+    abl_rows = []
+    for variant in ("terminology_only", "casebased_only", "fused"):
+        s = test[variant]["visit_level"]["majority"]
+        abl_rows.append(
+            [
+                variant.replace("_", " "),
+                _fmt(s["micro_f1"]),
+                _fmt(s["macro_f1"]),
+                _fmt(s["primary_top1"]),
+                _fmt(s["exact_set_match"]),
+            ]
+        )
+    ablation = _table(
+        ["variant", "micro F1", "macro F1", "primary top-1", "exact set"], abl_rows
+    )
+
+    # block level, the seen/unseen story
+    blk_rows = []
+    for variant in ("terminology_only", "casebased_only", "fused"):
+        b = test[variant]["block_level"]
+        blk_rows.append(
+            [
+                variant.replace("_", " "),
+                f'{b["seen"]["top1"]:.3f}',
+                f'{b["unseen"]["top1"]:.3f}',
+                f'{b["all"]["top1"]:.3f}',
+                f'{b["all"]["top5"]:.3f}',
+            ]
+        )
+    b = test["fused"]["block_level"]
+    blocks = _table(
+        [
+            "variant",
+            f'top-1 seen (n={b["seen"]["n_blocks"]})',
+            f'top-1 unseen (n={b["unseen"]["n_blocks"]})',
+            "top-1 all",
+            "top-5 all",
+        ],
+        blk_rows,
+    )
+
+    cal = test["fused"]["calibration"]
+    cal_rows = [
+        [r["bin"], r["n"], f'{r["mean_score"]:.3f}', f'{r["accuracy"]:.3f}']
+        for r in cal["reliability"]
+    ]
+    calibration = _table(["score bin", "n", "mean score", "accuracy"], cal_rows)
+
+    by_n = _table(
+        ["reference codes", "n visits", "micro F1", "primary top-1"],
+        [
+            [k, v["n"], _fmt(v["micro_f1"]), _fmt(v["primary_top1"])]
+            for k, v in test["fused"]["breakdowns"]["by_reference_size"].items()
+        ],
+    )
+
+    agree = report["annotator_agreement_all"]
+    cov = report["terminology_coverage"]
+
+    # error taxonomy, if scripts/error_analysis.py has been run
+    err_path = config.REPORTS / "error_analysis.json"
+    if err_path.exists():
+        err = json.loads(err_path.read_text(encoding="utf-8"))
+        errors = "\n".join(
+            [
+                f"Over the {err['n_blocks']} test blocks "
+                f"(`python scripts/error_analysis.py --split test`):\n",
+                _table(
+                    ["outcome", "n", "share"],
+                    [
+                        [k, v, f"{err['share'][k]:.1%}"]
+                        for k, v in err["counts"].items()
+                    ],
+                ),
+                "",
+                "Almost nothing lands in the near-miss categories. Failures are not"
+                " laterality flips or specificity slips that a hierarchy-aware metric"
+                " would rescue -- they are whole-category misses, which is why"
+                " hierarchical F1 sits essentially on top of micro F1 above. The system"
+                " is either right or it is in the wrong part of the classification.",
+            ]
+        )
+    else:
+        errors = "_Run `python scripts/error_analysis.py --split test` to generate._"
+
+    t_blk = test["terminology_only"]["block_level"]
+    c_blk = test["casebased_only"]["block_level"]
+    f_blk = test["fused"]["block_level"]
+    c_vis = test["casebased_only"]["visit_level"]["majority"]
+    f_vis = test["fused"]["visit_level"]["majority"]
+
+    return f"""# Evaluation
+
+Generated by `python -m c2d.evaluation.run_eval` from
+[`reports/evaluation.json`](reports/evaluation.json). Do not edit the tables by hand.
+
+ICD-10-CM release: **{report['icd_release']}** (effective {report['icd_effective']}).
+Split: train {report['split_sizes']['train']} / dev {report['split_sizes']['dev']} /
+test {report['split_sizes']['test']} annotated visits, seed `{report['split_seed']}`.
+
+## What is being scored against what
+
+There is no gold label, so a single headline number would be a choice disguised as a
+fact. Three reference definitions are reported throughout:
+
+- **union** — any of the three physicians assigned the code
+- **majority** — at least two did
+- **strict** — all three did
+
+Physician agreement over all 510 annotated visits: pairwise F1
+**{agree['pairwise_f1']:.4f}**, Jaccard **{agree['pairwise_jaccard']:.4f}**, and
+rank-1 agreement **{agree['rank1_agreement']:.1%}** — the primary diagnosis is never in
+dispute, only how many secondary problems to code.
+
+The comparison point is therefore the **leave-one-annotator-out ceiling**: each
+physician scored against the reference derived from the other two, under identical
+metrics. Note that holding one of three annotators out leaves two, so the majority and
+strict references coincide in that column.
+
+## Headline: test set
+
+{headline}
+
+## Ablation: which channel does what
+
+{ablation}
+
+## The measurement that matters most: seen vs unseen phrasing
+
+The dataset's problem phrases form a 1:1 bank with the codes, so a case-based retriever
+is near-exact on a phrase it has seen and nearly blind on one it has not. Pooling the
+two strata would hide that entirely.
+
+{blocks}
+
+## Calibration of the emitted score
+
+Brier **{cal['brier']:.4f}**, expected calibration error **{cal['expected_calibration_error']:.4f}**
+over {cal['n_predictions']} test predictions (scored against the majority reference).
+
+{calibration}
+
+## Error taxonomy
+
+{errors}
+
+## Breakdown by number of reference codes
+
+{by_n}
+
+## Reading the results
+
+1. **The ceiling is 0.938, not 1.0.** The three physicians disagree about how many
+   secondary problems to code, so no system can reach perfect set agreement. The fused
+   system reaches micro F1 {f_vis['micro_f1']:.3f} against that ceiling.
+2. **The primary diagnosis is the useful number.** Physicians agree on it unanimously,
+   and the system gets it right {f_vis['primary_top1']:.1%} of the time.
+3. **The two channels do what they were chosen to do, and the ablation separates it
+   cleanly.** The case-based channel is perfect on phrasing it has seen
+   ({c_blk['seen']['top1']:.3f}) and nearly blind otherwise
+   ({c_blk['unseen']['top1']:.3f}). The terminology channel knows nothing about the
+   training visits and performs the same on both strata
+   ({t_blk['seen']['top1']:.3f} seen vs {t_blk['unseen']['top1']:.3f} unseen) -- it is
+   weak everywhere, but it is weak *independently*, which is what makes it worth
+   fusing. Fusion lifts the unseen stratum from {c_blk['unseen']['top1']:.3f} to
+   {f_blk['unseen']['top1']:.3f}.
+4. **Fusion trades precision for recall and for the primary code.** Against the
+   case-based channel alone it improves macro F1
+   ({c_vis['macro_f1']:.3f} to {f_vis['macro_f1']:.3f}), primary top-1
+   ({c_vis['primary_top1']:.3f} to {f_vis['primary_top1']:.3f}) and exact set match
+   ({c_vis['exact_set_match']:.3f} to {f_vis['exact_set_match']:.3f}), but micro F1 goes
+   *down* ({c_vis['micro_f1']:.3f} to {f_vis['micro_f1']:.3f}) because the terminology
+   channel also contributes false positives. That is a real trade-off, not a free win.
+5. **Absolute numbers here overstate real-world performance.** The notes are synthetic
+   and templated, and the problem phrase determines the code exactly. The unseen-phrase
+   stratum ({f_blk['unseen']['top1']:.3f} top-1) is the more honest estimate of what
+   this approach would do on prose it has never seen.
+
+## Terminology coverage
+
+{cov['codes_in_index']} codes indexed ({cov['billable_in_index']} billable).
+Of the {cov['annotated_codes']} distinct annotated codes,
+**{len(cov['annotated_codes_missing_from_release'])}** cannot be reached under
+{report['icd_release']}: `{', '.join(cov['annotated_codes_missing_from_release']) or 'none'}`.
+
+## Dev sweep for the terminology cosine/BM25 balance
+
+{_table(['cosine_weight', 'dev block top-1 (terminology only)'],
+        [[k, f'{v:.4f}'] for k, v in report.get('dev_cosine_weight_sweep', {}).items()])}
+"""
+
+
+def main() -> None:
+    path = config.REPORTS / "evaluation.json"
+    report = json.loads(path.read_text(encoding="utf-8"))
+    out = Path(config.ROOT) / "EVALUATION.md"
+    out.write_text(render(report), encoding="utf-8")
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,681 @@
+{
+ "icd_release": "FY2027",
+ "icd_effective": "2026-10-01",
+ "split_sizes": {
+  "train": 306,
+  "dev": 102,
+  "test": 102
+ },
+ "split_seed": 20261205,
+ "annotator_agreement_all": {
+  "n_visits": 510,
+  "n_pairs": 1530,
+  "pairwise_f1": 0.9564,
+  "pairwise_jaccard": 0.9346,
+  "rank1_agreement": 1.0
+ },
+ "human_ceiling_test": {
+  "union": {
+   "n_visits": 306,
+   "micro_precision": 0.9933,
+   "micro_recall": 0.9505,
+   "micro_f1": 0.9714,
+   "macro_f1": 0.9763,
+   "exact_set_match": 0.9216,
+   "primary_top1": 1.0,
+   "recall@1": 0.7751,
+   "recall@3": 0.9684,
+   "recall@5": 0.9684,
+   "mrr": 1.0,
+   "hierarchical_f1": 0.9763,
+   "category_f1": 0.9763
+  },
+  "majority": {
+   "n_visits": 306,
+   "micro_precision": 0.9169,
+   "micro_recall": 0.96,
+   "micro_f1": 0.9379,
+   "macro_f1": 0.9502,
+   "exact_set_match": 0.8464,
+   "primary_top1": 1.0,
+   "recall@1": 0.8241,
+   "recall@3": 0.9755,
+   "recall@5": 0.9755,
+   "mrr": 1.0,
+   "hierarchical_f1": 0.9502,
+   "category_f1": 0.9502
+  },
+  "strict": {
+   "n_visits": 306,
+   "micro_precision": 0.9169,
+   "micro_recall": 0.96,
+   "micro_f1": 0.9379,
+   "macro_f1": 0.9502,
+   "exact_set_match": 0.8464,
+   "primary_top1": 1.0,
+   "recall@1": 0.8241,
+   "recall@3": 0.9755,
+   "recall@5": 0.9755,
+   "mrr": 1.0,
+   "hierarchical_f1": 0.9502,
+   "category_f1": 0.9502
+  }
+ },
+ "human_ceiling_note": "Leave-one-annotator-out: with three annotators, holding one out leaves two, so the 'majority' (>=2 of 2) and 'strict' (all of 2) references coincide.",
+ "dev_cosine_weight_sweep": {
+  "0.2": 0.0537,
+  "0.35": 0.0671,
+  "0.5": 0.0738,
+  "0.65": 0.0872,
+  "0.8": 0.0604
+ },
+ "test": {
+  "fused": {
+   "visit_level": {
+    "union": {
+     "n_visits": 102,
+     "micro_precision": 0.64,
+     "micro_recall": 0.5128,
+     "micro_f1": 0.5694,
+     "macro_f1": 0.5111,
+     "exact_set_match": 0.3529,
+     "primary_top1": 0.4804,
+     "recall@1": 0.3971,
+     "recall@3": 0.4837,
+     "recall@5": 0.4837,
+     "mrr": 0.5882,
+     "hierarchical_f1": 0.5192,
+     "category_f1": 0.5242
+    },
+    "majority": {
+     "n_visits": 102,
+     "micro_precision": 0.624,
+     "micro_recall": 0.5098,
+     "micro_f1": 0.5612,
+     "macro_f1": 0.5049,
+     "exact_set_match": 0.3431,
+     "primary_top1": 0.4804,
+     "recall@1": 0.4036,
+     "recall@3": 0.482,
+     "recall@5": 0.482,
+     "mrr": 0.5882,
+     "hierarchical_f1": 0.513,
+     "category_f1": 0.518
+    },
+    "strict": {
+     "n_visits": 102,
+     "micro_precision": 0.544,
+     "micro_recall": 0.5,
+     "micro_f1": 0.5211,
+     "macro_f1": 0.4709,
+     "exact_set_match": 0.3039,
+     "primary_top1": 0.4804,
+     "recall@1": 0.4248,
+     "recall@3": 0.4755,
+     "recall@5": 0.4755,
+     "mrr": 0.549,
+     "hierarchical_f1": 0.479,
+     "category_f1": 0.484
+    }
+   },
+   "block_level": {
+    "seen": {
+     "n_blocks": 60,
+     "top1": 1.0,
+     "top5": 1.0,
+     "category_top1": 1.0
+    },
+    "unseen": {
+     "n_blocks": 96,
+     "top1": 0.2396,
+     "top5": 0.3021,
+     "category_top1": 0.2604
+    },
+    "all": {
+     "n_blocks": 156,
+     "top1": 0.5321,
+     "top5": 0.5705,
+     "category_top1": 0.5449
+    }
+   },
+   "calibration": {
+    "n_predictions": 125,
+    "brier": 0.0587,
+    "expected_calibration_error": 0.0625,
+    "reliability": [
+     {
+      "bin": "0.0-0.1",
+      "n": 9,
+      "mean_score": 0.0904,
+      "accuracy": 0.0
+     },
+     {
+      "bin": "0.1-0.2",
+      "n": 25,
+      "mean_score": 0.1178,
+      "accuracy": 0.12
+     },
+     {
+      "bin": "0.2-0.3",
+      "n": 5,
+      "mean_score": 0.2345,
+      "accuracy": 0.0
+     },
+     {
+      "bin": "0.3-0.4",
+      "n": 5,
+      "mean_score": 0.3466,
+      "accuracy": 0.0
+     },
+     {
+      "bin": "0.4-0.5",
+      "n": 2,
+      "mean_score": 0.4406,
+      "accuracy": 0.5
+     },
+     {
+      "bin": "0.5-0.6",
+      "n": 2,
+      "mean_score": 0.5295,
+      "accuracy": 0.0
+     },
+     {
+      "bin": "0.7-0.8",
+      "n": 1,
+      "mean_score": 0.7575,
+      "accuracy": 0.0
+     },
+     {
+      "bin": "0.8-0.9",
+      "n": 5,
+      "mean_score": 0.8596,
+      "accuracy": 1.0
+     },
+     {
+      "bin": "0.9-1.0",
+      "n": 71,
+      "mean_score": 0.952,
+      "accuracy": 0.9718
+     }
+    ]
+   },
+   "breakdowns": {
+    "by_reference_size": {
+     "1": {
+      "n": 61,
+      "micro_f1": 0.4032,
+      "primary_top1": 0.4098
+     },
+     "2": {
+      "n": 31,
+      "micro_f1": 0.7222,
+      "primary_top1": 0.5806
+     },
+     "3": {
+      "n": 10,
+      "micro_f1": 0.6087,
+      "primary_top1": 0.6
+     }
+    },
+    "by_specialty": {
+     "Cardiology": {
+      "n": 1,
+      "micro_f1": 1.0,
+      "primary_top1": 1.0
+     },
+     "Dermatology": {
+      "n": 6,
+      "micro_f1": 0.75,
+      "primary_top1": 0.6667
+     },
+     "ENT and Audiology": {
+      "n": 4,
+      "micro_f1": 0.25,
+      "primary_top1": 0.25
+     },
+     "Endocrinology and Metabolic": {
+      "n": 3,
+      "micro_f1": 0.5714,
+      "primary_top1": 0.6667
+     },
+     "Family Medicine": {
+      "n": 28,
+      "micro_f1": 0.6538,
+      "primary_top1": 0.5714
+     },
+     "Gastroenterology and Hepatology": {
+      "n": 11,
+      "micro_f1": 0.5161,
+      "primary_top1": 0.4545
+     },
+     "Gynecology and Obstetrics": {
+      "n": 6,
+      "micro_f1": 0.6154,
+      "primary_top1": 0.5
+     },
+     "Hematology and Immunology": {
+      "n": 2,
+      "micro_f1": 0.5,
+      "primary_top1": 0.5
+     },
+     "Infectious Disease": {
+      "n": 2,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "Injuries, Accidents and Acute Care": {
+      "n": 4,
+      "micro_f1": 0.5,
+      "primary_top1": 0.0
+     },
+     "Nephrology and Urology": {
+      "n": 2,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "Neurology": {
+      "n": 4,
+      "micro_f1": 0.5,
+      "primary_top1": 0.5
+     },
+     "Oncology and Neoplasms": {
+      "n": 4,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "Ophthalmology": {
+      "n": 3,
+      "micro_f1": 0.6667,
+      "primary_top1": 0.6667
+     },
+     "Orthopedics and Rehabilitation": {
+      "n": 3,
+      "micro_f1": 1.0,
+      "primary_top1": 1.0
+     },
+     "Other Clinical Presentations": {
+      "n": 3,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "Pediatrics and Development": {
+      "n": 3,
+      "micro_f1": 0.3333,
+      "primary_top1": 0.3333
+     },
+     "Psychiatry and Sleep": {
+      "n": 3,
+      "micro_f1": 0.3333,
+      "primary_top1": 0.3333
+     },
+     "Pulmonology": {
+      "n": 3,
+      "micro_f1": 0.8571,
+      "primary_top1": 1.0
+     },
+     "Rheumatology": {
+      "n": 7,
+      "micro_f1": 0.5556,
+      "primary_top1": 0.5714
+     }
+    },
+    "by_icd_chapter_letter": {
+     "A": {
+      "n": 1,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "B": {
+      "n": 3,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "C": {
+      "n": 1,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "D": {
+      "n": 5,
+      "micro_f1": 0.2,
+      "primary_top1": 0.2
+     },
+     "E": {
+      "n": 5,
+      "micro_f1": 0.8235,
+      "primary_top1": 0.8
+     },
+     "F": {
+      "n": 8,
+      "micro_f1": 0.5833,
+      "primary_top1": 0.375
+     },
+     "G": {
+      "n": 3,
+      "micro_f1": 0.6667,
+      "primary_top1": 0.6667
+     },
+     "H": {
+      "n": 5,
+      "micro_f1": 0.7273,
+      "primary_top1": 0.8
+     },
+     "I": {
+      "n": 5,
+      "micro_f1": 0.625,
+      "primary_top1": 0.6
+     },
+     "J": {
+      "n": 8,
+      "micro_f1": 0.7407,
+      "primary_top1": 0.75
+     },
+     "K": {
+      "n": 12,
+      "micro_f1": 0.6111,
+      "primary_top1": 0.5833
+     },
+     "L": {
+      "n": 6,
+      "micro_f1": 0.875,
+      "primary_top1": 0.8333
+     },
+     "M": {
+      "n": 15,
+      "micro_f1": 0.7273,
+      "primary_top1": 0.7333
+     },
+     "N": {
+      "n": 8,
+      "micro_f1": 0.4211,
+      "primary_top1": 0.375
+     },
+     "Q": {
+      "n": 2,
+      "micro_f1": 0.3333,
+      "primary_top1": 0.0
+     },
+     "R": {
+      "n": 9,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     },
+     "S": {
+      "n": 4,
+      "micro_f1": 0.5,
+      "primary_top1": 0.0
+     },
+     "Z": {
+      "n": 2,
+      "micro_f1": 0.0,
+      "primary_top1": 0.0
+     }
+    }
+   }
+  },
+  "terminology_only": {
+   "visit_level": {
+    "union": {
+     "n_visits": 102,
+     "micro_precision": 0.1176,
+     "micro_recall": 0.0769,
+     "micro_f1": 0.093,
+     "macro_f1": 0.0964,
+     "exact_set_match": 0.0686,
+     "primary_top1": 0.1078,
+     "recall@1": 0.0882,
+     "recall@3": 0.0882,
+     "recall@5": 0.0882,
+     "mrr": 0.1176,
+     "hierarchical_f1": 0.1117,
+     "category_f1": 0.1193
+    },
+    "majority": {
+     "n_visits": 102,
+     "micro_precision": 0.1176,
+     "micro_recall": 0.0784,
+     "micro_f1": 0.0941,
+     "macro_f1": 0.0964,
+     "exact_set_match": 0.0686,
+     "primary_top1": 0.1078,
+     "recall@1": 0.0882,
+     "recall@3": 0.0882,
+     "recall@5": 0.0882,
+     "mrr": 0.1176,
+     "hierarchical_f1": 0.1117,
+     "category_f1": 0.1193
+    },
+    "strict": {
+     "n_visits": 102,
+     "micro_precision": 0.1078,
+     "micro_recall": 0.0809,
+     "micro_f1": 0.0924,
+     "macro_f1": 0.0931,
+     "exact_set_match": 0.0686,
+     "primary_top1": 0.1078,
+     "recall@1": 0.0866,
+     "recall@3": 0.0866,
+     "recall@5": 0.0866,
+     "mrr": 0.1078,
+     "hierarchical_f1": 0.1084,
+     "category_f1": 0.116
+    }
+   },
+   "block_level": {
+    "seen": {
+     "n_blocks": 60,
+     "top1": 0.0667,
+     "top5": 0.15,
+     "category_top1": 0.1
+    },
+    "unseen": {
+     "n_blocks": 96,
+     "top1": 0.1146,
+     "top5": 0.1771,
+     "category_top1": 0.125
+    },
+    "all": {
+     "n_blocks": 156,
+     "top1": 0.0962,
+     "top5": 0.1667,
+     "category_top1": 0.1154
+    }
+   }
+  },
+  "casebased_only": {
+   "visit_level": {
+    "union": {
+     "n_visits": 102,
+     "micro_precision": 0.7379,
+     "micro_recall": 0.4872,
+     "micro_f1": 0.5869,
+     "macro_f1": 0.4771,
+     "exact_set_match": 0.3333,
+     "primary_top1": 0.4412,
+     "recall@1": 0.3578,
+     "recall@3": 0.4444,
+     "recall@5": 0.4444,
+     "mrr": 0.549,
+     "hierarchical_f1": 0.483,
+     "category_f1": 0.4869
+    },
+    "majority": {
+     "n_visits": 102,
+     "micro_precision": 0.7184,
+     "micro_recall": 0.4837,
+     "micro_f1": 0.5781,
+     "macro_f1": 0.4709,
+     "exact_set_match": 0.3235,
+     "primary_top1": 0.4412,
+     "recall@1": 0.3644,
+     "recall@3": 0.4428,
+     "recall@5": 0.4428,
+     "mrr": 0.549,
+     "hierarchical_f1": 0.4768,
+     "category_f1": 0.4807
+    },
+    "strict": {
+     "n_visits": 102,
+     "micro_precision": 0.6214,
+     "micro_recall": 0.4706,
+     "micro_f1": 0.5356,
+     "macro_f1": 0.4369,
+     "exact_set_match": 0.2843,
+     "primary_top1": 0.4412,
+     "recall@1": 0.3856,
+     "recall@3": 0.4363,
+     "recall@5": 0.4363,
+     "mrr": 0.5098,
+     "hierarchical_f1": 0.4428,
+     "category_f1": 0.4467
+    }
+   },
+   "block_level": {
+    "seen": {
+     "n_blocks": 60,
+     "top1": 1.0,
+     "top5": 1.0,
+     "category_top1": 1.0
+    },
+    "unseen": {
+     "n_blocks": 96,
+     "top1": 0.1667,
+     "top5": 0.1667,
+     "category_top1": 0.1771
+    },
+    "all": {
+     "n_blocks": 156,
+     "top1": 0.4872,
+     "top5": 0.4872,
+     "category_top1": 0.4936
+    }
+   }
+  },
+  "fused_uncalibrated": {
+   "visit_level": {
+    "union": {
+     "n_visits": 102,
+     "micro_precision": 0.64,
+     "micro_recall": 0.5128,
+     "micro_f1": 0.5694,
+     "macro_f1": 0.5111,
+     "exact_set_match": 0.3529,
+     "primary_top1": 0.4804,
+     "recall@1": 0.3971,
+     "recall@3": 0.4837,
+     "recall@5": 0.4837,
+     "mrr": 0.5882,
+     "hierarchical_f1": 0.5192,
+     "category_f1": 0.5242
+    },
+    "majority": {
+     "n_visits": 102,
+     "micro_precision": 0.624,
+     "micro_recall": 0.5098,
+     "micro_f1": 0.5612,
+     "macro_f1": 0.5049,
+     "exact_set_match": 0.3431,
+     "primary_top1": 0.4804,
+     "recall@1": 0.4036,
+     "recall@3": 0.482,
+     "recall@5": 0.482,
+     "mrr": 0.5882,
+     "hierarchical_f1": 0.513,
+     "category_f1": 0.518
+    },
+    "strict": {
+     "n_visits": 102,
+     "micro_precision": 0.544,
+     "micro_recall": 0.5,
+     "micro_f1": 0.5211,
+     "macro_f1": 0.4709,
+     "exact_set_match": 0.3039,
+     "primary_top1": 0.4804,
+     "recall@1": 0.4248,
+     "recall@3": 0.4755,
+     "recall@5": 0.4755,
+     "mrr": 0.549,
+     "hierarchical_f1": 0.479,
+     "category_f1": 0.484
+    }
+   },
+   "block_level": {
+    "seen": {
+     "n_blocks": 60,
+     "top1": 1.0,
+     "top5": 1.0,
+     "category_top1": 1.0
+    },
+    "unseen": {
+     "n_blocks": 96,
+     "top1": 0.2396,
+     "top5": 0.3021,
+     "category_top1": 0.2604
+    },
+    "all": {
+     "n_blocks": 156,
+     "top1": 0.5321,
+     "top5": 0.5705,
+     "category_top1": 0.5449
+    }
+   }
+  }
+ },
+ "dev": {
+  "fused": {
+   "union": {
+    "n_visits": 102,
+    "micro_precision": 0.6121,
+    "micro_recall": 0.4765,
+    "micro_f1": 0.5358,
+    "macro_f1": 0.4827,
+    "exact_set_match": 0.3431,
+    "primary_top1": 0.4118,
+    "recall@1": 0.3873,
+    "recall@3": 0.4477,
+    "recall@5": 0.4477,
+    "mrr": 0.5588,
+    "hierarchical_f1": 0.5518,
+    "category_f1": 0.584
+   },
+   "majority": {
+    "n_visits": 102,
+    "micro_precision": 0.5862,
+    "micro_recall": 0.4658,
+    "micro_f1": 0.5191,
+    "macro_f1": 0.4699,
+    "exact_set_match": 0.3431,
+    "primary_top1": 0.4118,
+    "recall@1": 0.3824,
+    "recall@3": 0.4395,
+    "recall@5": 0.4395,
+    "mrr": 0.5392,
+    "hierarchical_f1": 0.5391,
+    "category_f1": 0.5712
+   },
+   "strict": {
+    "n_visits": 102,
+    "micro_precision": 0.5259,
+    "micro_recall": 0.4552,
+    "micro_f1": 0.488,
+    "macro_f1": 0.4405,
+    "exact_set_match": 0.3333,
+    "primary_top1": 0.4118,
+    "recall@1": 0.3807,
+    "recall@3": 0.4265,
+    "recall@5": 0.4265,
+    "mrr": 0.5,
+    "hierarchical_f1": 0.5121,
+    "category_f1": 0.5451
+   }
+  }
+ },
+ "terminology_coverage": {
+  "codes_in_index": 98479,
+  "billable_in_index": 74955,
+  "annotated_codes": 498,
+  "annotated_codes_missing_from_release": [
+   "M13.9"
+  ]
+ }
+}

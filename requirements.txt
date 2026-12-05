@@ -1,0 +1,9 @@
+# Runtime dependencies (serving + evaluation). Deliberately torch-free: the
+# translation model is used only in the build stage and dropped from the image.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+numpy==2.2.1
+scipy==1.15.0
+scikit-learn==1.6.0
+joblib==1.4.2

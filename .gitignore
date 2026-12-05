@@ -1,0 +1,22 @@
+# virtualenv / IDE
+.venv/
+.idea/
+.tmp/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# raw downloads: fetched at build time from the CDC
+data/raw/
+
+# derived artifacts, rebuilt by scripts/build_artifacts.py.
+# icd_terms_he.json.gz is the exception: it is committed, because regenerating it
+# needs a translation model and about twenty minutes.
+artifacts/*
+!artifacts/icd_terms_he.json.gz
+!artifacts/fusion_params.json
+!artifacts/calibrator.joblib
+
+# batch prediction dumps, except the committed demo over the 90 unannotated visits
+predictions*.jsonl
+!reports/predictions_unannotated.jsonl

@@ -1,0 +1,12 @@
+services:
+  api:
+    build:
+      context: .
+      # The build stage downloads the ICD-10-CM FY2027 release from the CDC, so it
+      # needs network access. The running container does not.
+    image: clinicalnote2diagnoses:0.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      # flip to 1 only if the optional dense channel has been installed; see APPROACH.md
+      C2D_DENSE: "0"
