@@ -40,15 +40,33 @@ The API is then on <http://localhost:8000>, with interactive docs at
 curl localhost:8000/health
 curl localhost:8000/version
 
-# one visit
+# one visit -- ready-made request bodies live in examples/
 curl -X POST localhost:8000/predict \
-  -H 'Content-Type: application/json' \
-  -d '{"visit_id":"V0123","note_text":"סיבת הפנייה: מזה יומיים צריבה ותכיפות במתן שתן.\nבבדיקה: רגישות סופרה-פובית."}'
+  -H 'Content-Type: application/json' --data-binary @examples/visit.json
+
+#   examples/visit.json        one problem   -> N63.11
+#   examples/visit_multi.json  two problems  -> G60.9 + M47.812
+#   examples/visit_uti.json    a case it gets WRONG, at a correctly low score
 
 # add ?detail=true to see which channel produced each code and which
 # terminology term or past case it matched
 curl -X POST 'localhost:8000/predict?detail=true' -H 'Content-Type: application/json' -d '{...}'
 ```
+
+### On Windows: reading the Hebrew
+
+The API always returns correct UTF-8, but PowerShell mangles it — `Invoke-RestMethod`
+decodes responses as Latin-1, and piping one native command into another re-encodes to
+`$OutputEncoding` (ASCII by default) and adds a BOM. Either use the browser, or let
+Python make the request so no shell touches the bytes:
+
+```powershell
+python scripts/predict.py examples/visit.json
+python scripts/predict.py examples/visit_multi.json --detail
+python scripts/predict.py --note "סיבת הפנייה: כאב בכתף ימין." --sex M --age 55
+```
+
+Git Bash, WSL, macOS and Linux shells are unaffected.
 
 ### Endpoints
 
@@ -163,6 +181,10 @@ src/c2d/
 scripts/
   mine_openers.py        derive the template openers from the notes (label-free)
   build_artifacts.py     build everything the runtime needs
+  predict.py             API client that prints Hebrew correctly on Windows
+  error_analysis.py      error taxonomy over a split
+examples/                ready-made /predict request bodies
+Task/                    the provided visits.csv and physician_annotations.csv
 tests/                   30 tests
 reports/                 evaluation output
 ```

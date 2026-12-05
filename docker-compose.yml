@@ -7,6 +7,3 @@ services:
     image: clinicalnote2diagnoses:0.1.0
     ports:
       - "8000:8000"
-    environment:
-      # flip to 1 only if the optional dense channel has been installed; see APPROACH.md
-      C2D_DENSE: "0"

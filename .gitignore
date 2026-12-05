@@ -20,3 +20,9 @@ artifacts/*
 # batch prediction dumps, except the committed demo over the 90 unannotated visits
 predictions*.jsonl
 !reports/predictions_unannotated.jsonl
+
+# Provided alongside the data but not parsed by any code: the assignment brief itself
+# and the FY2026->FY2027 conversion table. Kept on disk, out of the repo.
+Task/*.pdf
+Task/*.docx
+Task/*.xlsx

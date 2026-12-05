@@ -27,8 +27,6 @@ TABULAR_XML = DATA_RAW / "icd10cm-tabular_-2027.xml"
 INDEX_XML = DATA_RAW / "icd10cm-index-2027.xml"
 
 # --- built artifacts ------------------------------------------------------------
-CODES_JSON = ARTIFACTS / "icd_codes.json"          # assignable codes + english surface forms
-HEB_TERMS_JSON = ARTIFACTS / "icd_terms_he.json"   # code -> hebrew surface forms
 TERMINOLOGY_INDEX = ARTIFACTS / "terminology_index.joblib"
 CASEBASED_INDEX = ARTIFACTS / "casebased_index.joblib"
 FUSION_PARAMS = ARTIFACTS / "fusion_params.json"
@@ -37,12 +35,6 @@ SPLITS_JSON = Path(__file__).resolve().parent / "evaluation" / "splits.json"
 # --- translation (build time only) ----------------------------------------------
 NMT_MODEL = os.environ.get("C2D_NMT_MODEL", "Helsinki-NLP/opus-mt-en-he")
 NMT_BATCH = int(os.environ.get("C2D_NMT_BATCH", "64"))
-
-# --- optional dense channel (off by default; see APPROACH.md) -------------------
-DENSE_ENABLED = os.environ.get("C2D_DENSE", "0") == "1"
-DENSE_MODEL = os.environ.get(
-    "C2D_DENSE_MODEL", "cambridgeltl/SapBERT-UMLS-2020AB-all-lang-from-XLMR"
-)
 
 # --- retrieval / scoring tunables ----------------------------------------------
 CAND_PER_BLOCK = 25          # candidates kept per problem block per channel

@@ -68,11 +68,9 @@ class Predictor:
         casebased: CaseBasedChannel | None,
         params: FusionParams | None = None,
         calibrator: ScoreCalibrator | None = None,
-        dense=None,
     ):
         self.terminology = terminology
         self.casebased = casebased
-        self.dense = dense
         self.params = params or FusionParams()
         self.calibrator = calibrator or ScoreCalibrator()
         self._code_index: dict[str, int] | None = None
@@ -95,11 +93,7 @@ class Predictor:
         cal_path = config.ARTIFACTS / "calibrator.joblib"
         if cal_path.exists():
             calibrator = joblib.load(cal_path)
-        # optional and off by default; returns None unless enabled and precomputed
-        from c2d.retrieve.dense import DenseChannel
-
-        dense = DenseChannel.load(terminology.index if terminology else None)
-        return cls(terminology, casebased, FusionParams.load(), calibrator, dense)
+        return cls(terminology, casebased, FusionParams.load(), calibrator)
 
     # -- inference ---------------------------------------------------------------
     def block_candidates(self, block: Block, top_k: int = None) -> list[Candidate]:
@@ -109,8 +103,6 @@ class Predictor:
             per_channel["terminology"] = self.terminology.candidates(block, top_k)
         if self.casebased is not None and self.casebased.is_fit:
             per_channel["casebased"] = self.casebased.candidates(block, top_k)
-        if self.dense is not None:
-            per_channel["dense"] = self.dense.candidates(block, top_k)
         return fuse_block(per_channel, self.params)
 
     def _english(self, code: str) -> str:

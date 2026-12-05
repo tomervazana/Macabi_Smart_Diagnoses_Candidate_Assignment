@@ -78,7 +78,6 @@ def version() -> dict:
         "icd10cm_effective": config.ICD_EFFECTIVE,
         "icd10cm_source": config.ICD_ZIP_URL,
         "fusion_params": p.params.__dict__,
-        "dense_channel_enabled": config.DENSE_ENABLED,
     }
 
 

@@ -2,14 +2,11 @@
 
 Every channel maps one problem block to scored ICD-10-CM candidates. Scores are
 cosine-like and live in [0, 1] so that channels can be fused without re-weighting
-(the same property xMEN relies on when it ensembles lexical and dense retrievers).
+(the same property xMEN relies on when it ensembles its two retrievers).
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Protocol
-
-from c2d.nlp.segment import Block
 
 
 @dataclass
@@ -21,13 +18,6 @@ class Candidate:
     #: carried through to the API so a suggestion can always be traced back
     matched_on: str = ""
     meta: dict = field(default_factory=dict)
-
-
-class Channel(Protocol):
-    name: str
-
-    def candidates(self, block: Block, top_k: int) -> list[Candidate]:
-        ...
 
 
 def normalize_hebrew(text: str) -> str:

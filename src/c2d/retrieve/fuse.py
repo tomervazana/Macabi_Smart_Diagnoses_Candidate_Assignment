@@ -25,8 +25,6 @@ from c2d.retrieve.base import Candidate
 class FusionParams:
     w_terminology: float = 0.75
     w_casebased: float = 1.0
-    #: only used when the optional dense channel is enabled
-    w_dense: float = 0.6
     #: terminology channel: character n-gram cosine vs BM25 balance
     cosine_weight: float = 0.65
     #: a code below this fused score is only emitted if it is its block's best
@@ -50,11 +48,7 @@ def fuse_block(
     per_channel: dict[str, list[Candidate]], params: FusionParams
 ) -> list[Candidate]:
     """Combine one block's per-channel candidates into a single ranked list."""
-    weights = {
-        "terminology": params.w_terminology,
-        "casebased": params.w_casebased,
-        "dense": params.w_dense,
-    }
+    weights = {"terminology": params.w_terminology, "casebased": params.w_casebased}
     merged: dict[str, dict] = {}
     for channel, cands in per_channel.items():
         w = weights.get(channel, 1.0)
