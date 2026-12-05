@@ -213,7 +213,7 @@ Full results and commentary in [EVALUATION.md](EVALUATION.md). The design choice
 
 ## 9. What has and has not been verified
 
-Verified on this machine:
+Verified end to end on this machine:
 - `pytest` — 42 tests.
 - `python -m c2d.evaluation.run_eval` end to end; `EVALUATION.md` is generated from
   `reports/evaluation.json`, not written by hand.
@@ -227,11 +227,26 @@ Verified on this machine:
   `data/raw/` stripped, and **no torch, transformers or sentencepiece** in the runtime
   layer.
 
-**Not** verified: the container has never actually been *run*. WSL is not installed on
-this machine, so Docker Desktop builds images but hangs starting containers (they sit in
-`Created`). The API itself was exercised at length outside Docker, via uvicorn, including
-from the clean clone. Still to confirm on a machine with WSL2: `docker compose up`, the
-`--network none` offline check, and the `HEALTHCHECK`.
+- `docker compose up --build -d` — the documented one-command path. `/health` answered
+  within ~5s reporting the same 98,479 codes and 632 case blocks as the host, `/version`
+  reported FY2027, and the container's `HEALTHCHECK` reached `healthy` in ~10s.
+- Predictions through the container match the host exactly: V0001 → `N63.11` @ 0.964,
+  the three-problem V0002 → `G60.9`, `M47.812`, `G62.9`, and the urinary example for a
+  34-year-old woman correctly reports `N41.0` under `filtered_implausible`. `/segment`,
+  `/predict/batch` and the 422 on an empty note all behave. Hebrew survives the round
+  trip as correct UTF-8 (verified at the byte level — `d7 92 d7 95 d7 a9` = גוש; both
+  PowerShell 5.1 and a cp1252 console mis-*display* it, which is a client artifact, not
+  a server one).
+- **Offline operation**, the constraint that actually mattered: a container started with
+  `--network none` has no `IPAddress` at all and cannot resolve DNS
+  (`socket.gaierror: Temporary failure in name resolution`), yet `/predict` inside it
+  returned `M25.511` (*Pain in right shoulder*) @ 0.906 for `כאב בכתף ימין` — right code,
+  right laterality, no network.
+
+Nothing material is left unverified. The one environmental note: Docker Desktop needs
+WSL2 installed (`wsl --install` + reboot) or it will build images but hang starting
+containers, and it does not auto-start after a reboot. It ran fine with Docker's default
+~2 GB memory limit.
 
 A defect this testing did find: `.dockerignore` originally let the locally built
 `artifacts/*.joblib` into the build context, and `build_artifacts.py` skips any artifact
