@@ -210,3 +210,31 @@ Full results and commentary in [EVALUATION.md](EVALUATION.md). The design choice
   propose code pairs a real coder would reject.
 - Single-visit scope: no patient history, though `patient_id` is unique per visit here
   anyway.
+
+## 9. What has and has not been verified
+
+Verified on this machine:
+- `pytest` — 42 tests.
+- `python -m c2d.evaluation.run_eval` end to end; `EVALUATION.md` is generated from
+  `reports/evaluation.json`, not written by hand.
+- A clean `git clone` + `scripts/build_artifacts.py` + `pytest` + a live API, proving the
+  three committed artifacts plus the CDC download are sufficient.
+- `docker compose build --no-cache`. The container rebuilds the terminology index from
+  scratch and reproduces the host's numbers exactly (`BM25 matrix (98479, 47605)`,
+  char n-gram vocabulary 118,252) — so the determinism fix in `icd/alphaindex.py` holds
+  across Windows and Linux.
+- Image contents, inspected via `docker export`: 642 MB, all five artifacts present,
+  `data/raw/` stripped, and **no torch, transformers or sentencepiece** in the runtime
+  layer.
+
+**Not** verified: the container has never actually been *run*. WSL is not installed on
+this machine, so Docker Desktop builds images but hangs starting containers (they sit in
+`Created`). The API itself was exercised at length outside Docker, via uvicorn, including
+from the clean clone. Still to confirm on a machine with WSL2: `docker compose up`, the
+`--network none` offline check, and the `HEALTHCHECK`.
+
+A defect this testing did find: `.dockerignore` originally let the locally built
+`artifacts/*.joblib` into the build context, and `build_artifacts.py` skips any artifact
+already present — so the first image silently shipped the index from the developer's
+machine instead of rebuilding it. `.dockerignore` now mirrors `.gitignore` and allows
+only the three committed artifacts through.

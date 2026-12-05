@@ -2,8 +2,23 @@
 .idea/
 .git/
 .tmp/
-data/raw/
 __pycache__/
 *.pyc
-reports/*.jsonl
+*.egg-info/
+*.log
+
+# Raw downloads: the build stage fetches these from the CDC itself.
+data/raw/
+
+# Derived artifacts must NOT enter the build context, or the image silently ships
+# whatever the developer happened to have built locally -- scripts/build_artifacts.py
+# skips any artifact already present, so a stale local index would be baked in.
+# Mirrors .gitignore: only the three committed artifacts are allowed through.
+artifacts/*
+!artifacts/icd_terms_he.json.gz
+!artifacts/fusion_params.json
+!artifacts/calibrator.joblib
+
+# Evaluation output is regenerated, not shipped.
+reports/
 predictions*.jsonl

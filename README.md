@@ -19,12 +19,18 @@ suggestion a **code**, a **score** and the **supporting evidence span** from the
 
 ## Run it
 
-Requires Docker. The **build** needs network access (it downloads the ICD-10-CM release
-from the CDC); the **running service does not**.
+Requires Docker with a working Linux container backend — on Windows that means WSL2
+must be installed (`wsl --install`, then reboot); Docker Desktop will build images
+without it but cannot start containers. The **build** needs network access (it
+downloads the ICD-10-CM release from the CDC); the **running service does not**.
 
 ```bash
 docker compose up --build
 ```
+
+The build takes about two minutes and produces a **642 MB** image. It carries no
+PyTorch and no translation model: those are build-stage only, and the multi-stage
+Dockerfile drops them.
 
 The API is then on <http://localhost:8000>, with interactive docs at
 <http://localhost:8000/docs>.
