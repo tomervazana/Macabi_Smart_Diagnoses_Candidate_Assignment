@@ -10,7 +10,7 @@ suggestion a **code**, a **score** and the **supporting evidence span** from the
   "predictions": [
     {
       "code": "N63.11",
-      "score": 0.93,
+      "score": 0.964,
       "evidence": "גוש חדש ברביע העליון-חיצוני של שד ימין"
     }
   ]
@@ -45,7 +45,7 @@ curl -X POST localhost:8000/predict \
   -H 'Content-Type: application/json' --data-binary @examples/visit.json
 
 #   examples/visit.json        one problem   -> N63.11
-#   examples/visit_multi.json  two problems  -> G60.9 + M47.812
+#   examples/visit_multi.json  two problems  -> G60.9 + M47.812 (+ a third, lower)
 #   examples/visit_uti.json    a case it gets WRONG, at a correctly low score
 
 # add ?detail=true to see which channel produced each code and which
@@ -109,7 +109,7 @@ python -m c2d.cli --unannotated-only --out reports/predictions_unannotated.jsonl
 ```bash
 pip install -r requirements-dev.txt
 python -m c2d.evaluation.run_eval     # writes reports/evaluation.json
-pytest                                 # 30 tests
+pytest                                 # 42 tests
 ```
 
 Results and their interpretation are in [EVALUATION.md](EVALUATION.md). The approach and
@@ -141,7 +141,7 @@ note_text
   │    case-based         character n-gram kNN over problem blocks from previously
   │                       coded visits (train+dev only)
   │
-  ├─ fuse()               noisy-OR across channels, then isotonic score calibration
+  ├─ fuse()               noisy-OR across channels, then Platt score calibration
   └─ assemble()           best code per block, extra codes above a threshold
 ```
 
@@ -162,22 +162,27 @@ src/c2d/
   icd/
     fetch.py             download + unpack the CDC release (build time only)
     tabular.py           parse the Tabular List XML, expand 7th characters
+    alphaindex.py        parse the Alphabetic Index XML for extra synonyms
     translate_terms.py   translate the terminology into Hebrew (build time only)
     build_index.py       build the BM25 + character n-gram retrieval index
+    index_model.py       the index type and the Hebrew-aware tokenizer
     hierarchy.py         ancestors and partial-credit similarity
   nlp/
     openers.json         the mined template openers and their roles
     segment.py           note -> problem blocks (and the evidence spans)
+    laterality.py        left/right agreement between note and code
+    plausibility.py      drop codes the patient's sex or age rules out
   retrieve/
     base.py              Candidate type, Hebrew normalisation
     terminology.py       channel 1
     casebased.py         channel 2
-    fuse.py              noisy-OR fusion, isotonic calibration
+    fuse.py              noisy-OR fusion, Platt score calibration
   evaluation/
     splits.py            the frozen 60/20/20 split (splits.json is committed)
     metrics.py           set / ranking / hierarchical / calibration metrics
     human_ceiling.py     leave-one-annotator-out ceiling
     run_eval.py          the full evaluation
+    report_md.py         render EVALUATION.md from the report JSON
 scripts/
   mine_openers.py        derive the template openers from the notes (label-free)
   build_artifacts.py     build everything the runtime needs
@@ -185,7 +190,7 @@ scripts/
   error_analysis.py      error taxonomy over a split
 examples/                ready-made /predict request bodies
 Task/                    the provided visits.csv and physician_annotations.csv
-tests/                   30 tests
+tests/                   42 tests
 reports/                 evaluation output
 ```
 

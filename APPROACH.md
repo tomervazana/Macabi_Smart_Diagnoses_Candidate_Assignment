@@ -207,7 +207,7 @@ recorded. That is also why this is the realistic production story, not a shortcu
 
 Fit on the train split only (train+dev for the shipped model): segment every annotated
 visit, align block *i* to the rank-*(i+1)* code, and store `(block text, code, how many of
-the three annotators agreed)`. 408 visits → ~750 stored blocks. Where no annotator's list
+the three annotators agreed)`. 408 visits → 632 stored blocks covering 430 distinct codes. Where no annotator's list
 length matches the block count the visit is **skipped rather than guessed at** — 2 of 510.
 Guessing would inject a wrong label into the memory that then gets retrieved forever.
 

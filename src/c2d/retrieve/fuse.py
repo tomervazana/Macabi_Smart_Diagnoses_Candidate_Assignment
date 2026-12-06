@@ -5,10 +5,11 @@ rather than a weighted average: either channel alone can justify a code, and a c
 both of them like should rank above a code only one of them likes. Noisy-OR does that
 while staying inside [0, 1].
 
-The raw fused score is then mapped to something that behaves like a confidence, using
-isotonic regression fit on the dev split only. Without this step the number in the
-`score` field is just an uncalibrated similarity, and the API contract promises a
-confidence, so it is checked (Brier / ECE) rather than asserted.
+The raw fused score is then mapped to something that behaves like a confidence, by
+Platt (logistic) scaling fit on the dev split only -- see ScoreCalibrator for why not
+isotonic. Without this step the number in the `score` field is just an uncalibrated
+similarity, and the API contract promises a confidence, so it is checked (Brier / ECE)
+rather than asserted.
 """
 from __future__ import annotations
 
