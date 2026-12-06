@@ -7,7 +7,7 @@ prose carries no clinical content.
 
 Openers were mined from all 600 notes without using any label
 (scripts/mine_openers.py); the role assignment lives in openers.json. Validation: the
-number of blocks equals the number of distinct annotated codes on 506/510 visits.
+number of blocks equals the number of distinct annotated codes on 509/510 visits.
 
 Segmentation is what gives each prediction its evidence span, so it stays explicit and
 inspectable rather than learned.

@@ -43,7 +43,7 @@ def align_blocks(visit: Visit, ann: Annotation) -> list[tuple[Block, str, float]
     """Aligned (block, code, agreement) triples for one annotated visit.
 
     Visits whose block count disagrees with every annotator's list length are skipped
-    rather than guessed at; that is 1 of 510 visits.
+    rather than guessed at; that is 2 of 510 visits.
     """
     blocks = segment(visit.note_text)
     lists = [codes for codes in ann.by_annotator.values() if len(codes) == len(blocks)]
