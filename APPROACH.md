@@ -24,7 +24,7 @@ Two properties of this dataset decided the entire design.
 **(a) 498 distinct codes across 510 annotated visits.** Roughly one example per label —
 there is no second example of anything to learn from. Supervised multi-label
 classification over the code space, which is what works on English discharge summaries
-(PLM-ICD, BioBERT with label attention), is a non-starter at this scale. The task is
+([PLM-ICD][plm-icd], BioBERT with label attention), is a non-starter at this scale. The task is
 therefore *lookup*: given this text, find the right entry in a 98,479-entry catalogue.
 That reframing is also what produces the evidence span the output contract asks for — if
 you retrieve per problem, you know which text produced each code.
@@ -116,8 +116,8 @@ Dropping non-leaves for correctness would have made those unreachable.
 
 ### Why translate the catalogue instead of the note
 
-This is the one genuine design decision, and it follows Galperin et al. (Findings of ACL
-2022) — the closest prior work there is, cross-lingual medical entity linking with Hebrew
+This is the one genuine design decision, and it follows [Galperin et al. (Findings of ACL
+2022)][galperin] — the closest prior work there is, cross-lingual medical entity linking with Hebrew
 as the test language, +8.9 F1 over the previous state of the art. Their recipe: construct a
 translated dictionary offline, then match in the target language.
 
@@ -125,12 +125,14 @@ The intuitive alternative — translate the note into English and retrieve in En
 weaker, for a concrete reason. ICD descriptions are clean noun phrases ("Urinary tract
 infection, site not specified") that machine-translate acceptably, while Hebrew clinical
 shorthand such as `דפקים פריפריים מוחלשים` translates badly and has no sentence context to
-help. Translate the side that translates well. BioELX reports the same thing from the other
-direction: linking *translated mentions* lands substantially below direct cross-lingual
-linking for most languages.
+help. Translate the side that translates well. [BioELX][bioelx] reports the same thing from
+the other direction and quantifies it: linking *translated* mentions averages R@1 38.0 on
+XL-BEL against 47.8 for linking the original multilingual mentions directly, and the
+effectiveness of translation varies sharply by language — which is exactly the risk a
+low-resource language like Hebrew carries.
 
 There is a second reason that matters as much. Character n-gram matching is worthless
-across scripts, and it is half of xMEN's winning lexical-plus-dense ensemble. Getting the
+across scripts, and it is half of [xMEN][xmen]'s winning lexical-plus-dense ensemble. Getting the
 terminology into Hebrew is what makes that half available at all.
 
 And a third, which is operational rather than linguistic: translating offline means the
@@ -160,11 +162,11 @@ translated — so most codes carry several Hebrew surface forms and either conve
 land. `A41.9` gains *Septicemia*; `D64.9` gains *hemoglobin Low*, which is literally what
 the note says (`המוגלובין נמוך`). Dev terminology-only block top-1 rose from 0.067 to
 0.087 and top-5 from 0.168 to 0.188 — a modest gain, but the structurally right move. This
-is Galperin et al.'s "extend the dictionary" step.
+is [Galperin et al.][galperin]'s "extend the dictionary" step.
 
 ### At query time
 
-Two stages per block, mirroring xMEN's lexical candidate generation plus reranking:
+Two stages per block, mirroring [xMEN][xmen]'s lexical candidate generation plus reranking:
 
 1. **BM25** over Hebrew word tokens → shortlist 400 of 98,479. Fast, high recall, poor
    precision. The BM25 weights depend only on term frequency and document length, so the
@@ -358,14 +360,14 @@ a bi-encoder retriever with extra steps, plus a 98k-class output layer and a ret
 every annual release. And the knowledge I am missing is not on the page: nothing in the
 Tabular List or the Index says that burning plus frequency implies `N39.0`. The strongest
 version of the idea is real — training over the hierarchy so codes borrow strength from
-their relatives (Song et al. 2019, generalized zero-shot ICD coding) lifts F1 on unseen
+their relatives ([Song et al. 2019][song], generalized zero-shot ICD coding) lifts F1 on unseen
 codes from ≈0 to 0.209 — but that is the same band as this system's unseen-phrase stratum
 already reaches. Where a classifier is unambiguously right is with a *different corpus*:
-millions of historically coded encounters, which is what PLM-ICD's 0.58–0.60 micro-F1 on
+millions of historically coded encounters, which is what [PLM-ICD][plm-icd]'s 0.58–0.60 micro-F1 on
 MIMIC-III rests on. That is the production answer, and it is blocked here by having 510
 notes and 498 labels, not by classification being the wrong idea.
 
-**Multilingual biomedical embeddings (SapBERT-XLM-R) as a third channel.** Not built. It
+**Multilingual biomedical embeddings ([SapBERT-XLM-R][sapbert]) as a third channel.** Not built. It
 costs about 2GB of image and pulls PyTorch back into the runtime, and the error taxonomy
 says the failures are not the paraphrase slips a better encoder fixes — 45.5% of test
 blocks miss the category entirely, against 1.2% near-misses. It is still the first thing I
@@ -375,7 +377,7 @@ would try with more time.
 numbers.** The idea was sound in principle and targets a failure I had documented: Marian
 gives exactly one Hebrew rendering per string, so a bad roll makes a code unreachable.
 I round-tripped the whole terminology (`EN → HE → EN' → HE'` via `opus-mt-sem-en` and
-`opus-mt-en-he`), producing 85,287 second renderings, and indexed them two ways — the main
+`opus-mt-en-he`, both [OPUS-MT][opusmt]), producing 85,287 second renderings, and indexed them two ways — the main
 description only, and every surface form. Dev terminology-only block top-1:
 
 | arm | best cosine weight | dev block top-1 |
@@ -424,3 +426,59 @@ larger index for nothing.
   anyway.
 - The scores are calibrated on 102 dev visits of synthetic text. On real notes they would
   need recalibrating before anyone trusted a threshold.
+
+## 10. Related work
+
+Two papers shaped the design directly.
+
+**[Galperin, Schnapp & Elhadad (2022), "Cross-Lingual UMLS Named Entity Linking using UMLS
+Dictionary Fine-Tuning", Findings of ACL 2022, 3380–3390][galperin]** is the closest prior
+work that exists for this task — cross-lingual biomedical entity linking with **Hebrew as
+the test language**, +8.9 F1 over the previous state of the art ([MDTEL][mdtel]). Two things
+come from it: *translate the terminology offline rather than the mention* (§2,
+`icd/translate_terms.py`), and *extend the dictionary with lay synonyms* (§2,
+`icd/alphaindex.py`).
+
+**[Borchert, Llorca, Roller, Arnrich & Schapranow (2024), "xMEN: a modular toolkit for
+cross-lingual medical entity normalization", JAMIA Open 8(1):ooae147,
+doi:10.1093/jamiaopen/ooae147][xmen]** supplied the
+retrieval shape: lexical candidate generation followed by reranking, and the finding that
+ensembling character n-gram TF-IDF with dense retrieval beats either alone
+(`retrieve/terminology.py`). Only the lexical half is implemented here, and it is available
+at all because the translation step puts the terminology in the same script as the query.
+
+Three more were used to rule options out rather than to build anything.
+
+**[BioELX (2026), "Context-Aware Cross-lingual Biomedical Entity Linking without
+Task-Specific Supervision", Findings of EMNLP 2026][bioelx]** — translated-mention linking
+averages R@1 38.0 on XL-BEL against 47.8 for direct cross-lingual linking. This is the
+evidence against translating the note at query time (§8).
+
+**[Huang, Tsai & Chen (2022), "PLM-ICD: Automatic ICD Coding with Pretrained Language
+Models", ClinicalNLP @ NAACL 2022, 10–20][plm-icd]** — the standard supervised approach,
+micro-F1 0.58–0.60 on MIMIC-III full. The right answer with a real corpus of coded
+encounters, and unreachable with 510 notes and 498 labels (§0).
+
+**[Song, Zhang, Sadoughi, Xie & Xing (2019), "Generalized Zero-shot ICD Coding"][song]**
+(IJCAI 2020 as *Generalized Zero-Shot Text Classification for ICD Coding*) — training over
+code descriptions plus the ICD hierarchy lifts F1 on unseen codes from ≈0 to 0.209. This is
+the published ceiling for the "train a classifier on the codebook" idea, and the number
+§8 is measured against.
+
+**[Liu, Vulić, Korhonen & Collier (2021), "Learning Domain-Specialised Representations for
+Cross-Lingual Biomedical Entity Linking", ACL 2021][sapbert]** — SapBERT-XLM-R, the dense
+channel not built here and the first thing to try next (§8).
+
+Tools and methods: [OPUS-MT / MarianMT][opusmt] for translation
+(`Helsinki-NLP/opus-mt-en-he`, and `opus-mt-sem-en` in the rejected back-translation
+experiment); BM25 as formulated by Robertson & Zaragoza (2009), *The Probabilistic Relevance
+Framework: BM25 and Beyond*; and Platt (1999) scaling for score calibration.
+
+[galperin]: https://aclanthology.org/2022.findings-acl.266/
+[xmen]: https://pmc.ncbi.nlm.nih.gov/articles/PMC11671143/
+[bioelx]: https://aclanthology.org/2026.findings-emnlp.1109/
+[plm-icd]: https://aclanthology.org/2022.clinicalnlp-1.2/
+[song]: https://arxiv.org/abs/1909.13154
+[sapbert]: https://arxiv.org/abs/2105.14398
+[mdtel]: https://academic.oup.com/jamia/article/27/10/1585/5903800
+[opusmt]: https://aclanthology.org/2020.eamt-1.61/

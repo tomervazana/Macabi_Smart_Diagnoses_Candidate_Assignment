@@ -113,7 +113,9 @@ pytest                                 # 42 tests
 ```
 
 Results and their interpretation are in [EVALUATION.md](EVALUATION.md). The approach and
-the reasoning behind it are in [APPROACH.md](APPROACH.md).
+the reasoning behind it are in [APPROACH.md](APPROACH.md), whose last section credits the
+prior work the design draws on — chiefly Galperin et al. (Findings of ACL 2022) for
+translating the terminology rather than the note, and xMEN for the two-stage retrieval.
 
 ## ICD-10-CM release used
 
